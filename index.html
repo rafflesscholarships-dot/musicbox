@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Musical Clicker</title>
+<style>
+  body {
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+  }
+  #clickButton {
+    font-size: 8em;
+    padding: 20px 40px;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 9px #999;
+    transition: all 0.2s ease;
+  }
+  #clickButton:hover {
+    background-color: #45a049;
+  }
+  #clickButton:active {
+    background-color: #3e8e41;
+    box-shadow: 0 5px #666;
+    transform: translateY(4px);
+  }
+  #counter {
+    font-size: 3em;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Quack Clicker</h1>
+  <button id="clickButton">♪</button>
+  <div id="counter">Clicks: 0</div>
+
+  <!-- Changed the src to the quack sound file from SoundJay -->
+  <audio id="clickSound" src="https://www.soundjay.com/misc/sounds/quack-1.mp3"></audio> 
+  
+  <script>
+    let clickCount = 0;
+    const clickButton = document.getElementById('clickButton');
+    const counterDisplay = document.getElementById('counter');
+    const clickSound = document.getElementById('clickSound');
+
+    clickButton.addEventListener('click', () => {
+      clickCount++;
+      counterDisplay.textContent = `Clicks: ${clickCount}`;
+      clickSound.currentTime = 0; // Rewind to the start
+      clickSound.play();
+    });
+  </script>
+
+</body>
+</html>
